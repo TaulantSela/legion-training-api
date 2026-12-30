@@ -25,7 +25,7 @@ function errorHandler(err, req, res, _next) {
     if (err.code === "P2003") return fail(res, 400, "That refers to something outside your gym");
   }
 
-  console.error(`${req.method} ${req.originalUrl} failed`, err);
+  console.error("%s %s failed", req.method, req.originalUrl, err);
   return fail(res, 500, "Something went wrong on our side");
 }
 
